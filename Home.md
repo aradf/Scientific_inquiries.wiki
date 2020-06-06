@@ -2,14 +2,14 @@
 ***
 
 ```          
-                                 Implementation of a Three Layer Artificial Neutral 
-                                        Network as It Applies to the Pattern 
-                                         Recognition of Hand Written Digits 
+                              Implementation of a Three Layer Artificial Neutral 
+                                     Network as It Applies to the Pattern 
+                                      Recognition of Hand Written Digits 
 
-                          Submitted to CS 539, Introduction to Artificial Intelligence
-                                               By Faramarz Arad
-                                       Department of Nuclear Engineering,
-                                University of Wisconsin, Madison May 15th, 2020
+                       Submitted to CS 539, Introduction to Artificial Intelligence
+                                            By Faramarz Arad
+                                    Department of Nuclear Engineering,
+                             University of Wisconsin, Madison May 15th, 2020
 ```
 
 ***
