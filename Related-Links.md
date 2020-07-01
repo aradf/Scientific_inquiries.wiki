@@ -13,3 +13,7 @@
 [Convolutional Neural Network C++](http://dprogrammer.org/tag/cnn)
 
 [Live Coding 2-0: Neural Network in C++](https://www.youtube.com/watch?v=PQo78WNGiow&list=PL2-7U6BzddIYBOl98DDsmpXiTcj1ojgJG&index=1)
+
+[Curve Fitting with Python](https://www.youtube.com/watch?v=Jl-Ye38qkRc)
+
+[Data fitting with Matlab](https://www.youtube.com/watch?v=Zo3HhVVnsTM)
