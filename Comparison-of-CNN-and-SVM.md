@@ -1,11 +1,10 @@
 ***
 
 ```          
-                        Implementation of a Three Layer Artificial Neutral 
-                               Network as It Applies to the Pattern 
-                                Recognition of Hand Written Digits 
+            Comparison of CNN (Convolution Neural Network) and SVM (Support Vector Machine)
+                  as It Applies to the Pattern Recognition of Hand Written Digits 
 
-                 Submitted to CS 539, Introduction to Artificial Intelligence
+                              Submitted to CS760 Machine Learning
                                       By Faramarz Arad
                               Department of Nuclear Engineering,
                        University of Wisconsin, Madison May 15th, 2020
