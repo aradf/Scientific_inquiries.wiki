@@ -30,6 +30,8 @@ The input to a CNN architectured solution for a two dimensional classification i
 
 Convolutional networks mostly utilize pooling layers to streamline the computation. Pooling layers reduce the dimensions of a hidden layer by combining the outputs of neuron clusters from a layer into a single neuron in the following layer. 
 
+Fully connected layers connect every neuron in one layer to every neuron in following layer.  In simple terms, the flattened matrix goes through a fully connected layer to classify the images. 
+
 
 
 
