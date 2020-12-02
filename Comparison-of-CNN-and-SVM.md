@@ -32,6 +32,6 @@ Convolutional networks mostly utilize pooling layers (max pooling) to streamline
 
 Fully connected layers connect every neuron in one layer to every neuron in following layer.  In simple terms, the flattened matrix goes through a fully connected layer to classify the images. 
 
-The CNNs solution for Image recognition is trained by gradient descent.  This uses back-propagation to learn the convolution kernel coefficients directly from images tensor of hand-written values. Consequently, the training or learning process is fully automated and it makes CNN fully suited to a myraid of image recognition scenarios and plathora of image types. This approach became a foundation of modern computer vision. 
+The CNNs solution for Image recognition is trained by gradient descent.  This uses back-propagation to learn the convolution kernel coefficients directly from images tensor of hand-written values. Consequently, the training or learning process is fully automated and it makes CNN fully suited to a myriad of image recognition scenarios and plethora of image types. This approach became a foundation of modern computer vision. In practice, a data engineer can change the training data applied to the same exact application and produce a solid image classification solution.
 
 
