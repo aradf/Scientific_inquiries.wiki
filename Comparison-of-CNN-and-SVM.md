@@ -28,7 +28,7 @@ A convolutional neural network (CNN, or ConvNet) is a member of deep neural netw
 
 The input to a CNN architectured solution for a two dimensional classification is a tensor with length of four.  For example a tensor of [3, 1, 28, 8] has a batch of three images, 1 color channel, Height of length 28, and width of length 28.  After passing through a 2-dim convolutional layer, the image becomes abstracted to a feature map.  A convolutional layer  should have the following hyper parameters: (1) Convolutional kernels defined by a width and height. (2) The number of input channels and output channels. (3) The depth of the Convolution filter  is equal to the number channels of the input feature map.
 
-Convolutional networks mostly utilize pooling layers to streamline the computation. Pooling layers reduce the dimensions of a hidden layer by combining the outputs of neuron clusters from a layer into a single neuron in the following layer. 
+Convolutional networks mostly utilize pooling layers (max pooling) to streamline the computation. Pooling layers reduce the dimensions of a hidden layer by combining the outputs of neuron clusters from a layer into a single neuron in the following layer. 
 
 Fully connected layers connect every neuron in one layer to every neuron in following layer.  In simple terms, the flattened matrix goes through a fully connected layer to classify the images. 
 
