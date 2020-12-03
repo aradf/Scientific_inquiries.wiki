@@ -42,5 +42,8 @@ The algorithm is quite strait forward.  The first step is to take a set of train
 # 4. Conclusion.
 This project was an Artificial Neural Network model implemented to recognize hand written digits.  The algorithm is very flexible such that the number of neurons in a layer and the number of hidden layers are configurable.  Consequently, a holistic method of trial and error determined a near-optimal combination of biases and weights to recognize digits with 96.23 percent accuracy.  Furthermore, this activity was instrumental in understanding all the intricate details that constitutes a Neural Network mathematical model.  This particular type of deep learning algorithm has been touted to be a black box in the sense that it won’t provide any insight or understanding regarding the function it approximates.  However, this feature is a point of strength as well, since the once developed algorithm can be utilized to recognize other images by changing the training data. 
 
+# 5. Performance evaluation.
+
+
 # References:
 [1] I. Goodfellow, Y. Bengio, and A. Courville.  Deep Learning (Adaptive Computation and Machine learning series).  Ed. 1. MIT Press, Cambridge MA, London England, 2017, Chapter 1.
