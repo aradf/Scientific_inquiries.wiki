@@ -41,6 +41,6 @@ VGG 16 is another highly accurate CNN model proposed by K. Simonyan and A. Zisse
 
 
 # 5. Performance evaluation.
-The controlled environment data was acquired from the MNIST data set.  Three different contrived models were SVM, AlexNet, VGG 16.  The models were constructed using Python Keras (Tensor Flow) , Python Py-torch, C plus pulus Lib-torch.  The net result were
+The controlled environment data was acquired from the MNIST data set.  Three different contrived models were SVM, AlexNet, VGG 16.  The models were constructed using Python Keras (Tensor Flow) , Python Py-torch, C plus pulus Lib-torch.  The accuracy was absolutely amazing.  AlexNet (CNN) had 98.7 percent accuracy, VGG-16 (CNN) had 99.4 percent accuracy, and SVM’s 97.2 percent accuracy.  The Python's Tensor-flow library made the task of the Support Vector Machine (SVM) development very easy.  This model training took 10 minutes for 60000 images.  The Cplus plus implementation of SVM was basically a wrapper around the 
 
 # 6. Conclusion.
