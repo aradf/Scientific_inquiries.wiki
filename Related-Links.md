@@ -23,3 +23,5 @@
 [Python Monte-Carlo PI Estimation](https://github.com/drvinceknight/Monte_Carlo_Simulation_for_Estimating_pi/blob/master/Estimate_pi.py)
 
 [Python's Symbolic Logic](https://www.youtube.com/watch?v=EaYEQ30KlWw)
+
+[Matlab Deep Learning Toolbox](https://www.mathworks.com/help/deeplearning/getting-started-with-deep-learning-toolbox.html)
