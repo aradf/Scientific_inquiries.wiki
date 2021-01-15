@@ -1,5 +1,7 @@
 [Michael Nielsen](http://neuralnetworksanddeeplearning.com/sai.html)
 
+[Yolo paper](https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Redmon_You_Only_Look_CVPR_2016_paper.pdf)
+
 [Ceres Solver](http://ceres-solver.org/)
 
 [Stanford Courses CS229 ](https://see.stanford.edu/Course/CS229)
