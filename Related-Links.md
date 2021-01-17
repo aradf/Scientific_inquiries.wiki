@@ -2,9 +2,9 @@
 
 [Yolo paper](https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Redmon_You_Only_Look_CVPR_2016_paper.pdf)
 
-[Yolo Example] (https://towardsdatascience.com/yolo-object-detection-in-matlab-start-to-finish-3f78ec80419d)
+[Yolo Example](https://towardsdatascience.com/yolo-object-detection-in-matlab-start-to-finish-3f78ec80419d)
 
-[Yolo explained] (https://towardsdatascience.com/object-detection-part1-4dbe5147ad0a)
+[Yolo explained](https://towardsdatascience.com/object-detection-part1-4dbe5147ad0a)
 
 [Ceres Solver](http://ceres-solver.org/)
 
