@@ -1,6 +1,6 @@
 ***
 ```
-                 Comparison of Computer Vision vs Deep Learning 
+           Comparison of Algorithms of Computer Vision vs Deep Learning 
           as It Applies to the Pattern Detection of Hand Written Digits 
 
                       Submitted to CS766 Computer Vision 
