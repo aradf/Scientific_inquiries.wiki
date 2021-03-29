@@ -16,4 +16,7 @@ Deep Learning has recently expanded the boundaries of Pattern Detection beyond w
 # 1. Introduction
 An object detector is basically a software that allows one to detect a number of objects in an image.  It could be a static image or a stream of images. A recent example is an autonomous systems in automobiles that has to know what is in it's surrounding.  The classical computer vision provides two types of techniques.  The first type is image segmentation like blob analysis and color threshold.  the second type is feature based like HOG, Scan and Match, and SURF.  The machine learning techniques are SVM (Support Vector Machine) and Viola-Jones algorithms.  The SVMs are used in a combination with computer vision methods to extract features and then feed them to SVM for classification.  Cascade object detectors are a variation of Viola-Jones algorithms.  Yolo, SSD, R-CNN are examples of very deep learning trends which both identify and classify the features.  In machine learning, the feature extraction component is handled by the computer vision techniques.  In deep learning, the feature extraction component is part of the black box and is handled by deep learning techniques.  This introduces the concept of ground truth (a method to train detectors) and considerably more data for labeling.
 
+# 2. Basics of Yolo-V2.
+The Mathematical Model implemented by
+
 
