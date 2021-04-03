@@ -23,7 +23,7 @@ Yolo-V2 stands for You Only Look Once.  it is a high speed real time detection a
 The SSD stands for Single Shot Multi-Box.  It is another real time object detection algorithm.  The paper regarding SSD: [Single Shot Detetor](https://arxiv.org/abs/1512.02325) (by C. Szegedy et al.) was published at November of 2016 and drastically improved performance and precision for real time object detection.  This algorithm performs faster, since the task of object localization and classification are done in one single forward pass of the network.  The technique for bounding box regression developed by Szegedy was improved.  The network is a detector that classifies the objects as well.  The SSD's architecture is contrived upon VGG16 network without the fully connected layer.
 VGG16 has a very high accuracy in image classification which makes it a great starting point.  The fully connected layer is replaced with a set of auxiliary convolutional layers.  This allows multiple scales for the extract features and increasingly decrease the size of the input to every single subsequent layer.
 
-#4. Basics of ACF.
+# 4. Basics of ACF.
 ACF stands for Aggregated Channel Features.  [Aggregated Channel Features](https://arxiv.org/abs/1407.4023)
 
 
