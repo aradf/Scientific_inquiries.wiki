@@ -27,7 +27,8 @@ VGG16 has a very high accuracy in image classification which makes it a great st
 ACF stands for Aggregated Channel Features.  The paper regarding can be found at [Aggregated Channel Features](https://arxiv.org/abs/1407.4023).  This algorithm is It is a variation of channel features, which calculates features as pixel values without computing rectangular sums.  Gray-scale and RBG are examples of common color channels.  Accelerated speed detection and accurate localization of objects in the image are two of the advantages when used in conjunction with boosting methods.
 
 # 5. Basics of R-CNN.
-R-CNN stands for Regional Convolutional Neural Network.  The paper regarding R-CNN can be found at [Regional CNN](https://arxiv.org/pdf/1311.2524.pdf). 
+R-CNN stands for Regional Convolutional Neural Network.  The paper regarding R-CNN can be found at [Regional CNN](https://arxiv.org/pdf/1311.2524.pdf). In this paper, Ross Girshick et al proposed this solution to by pass the problem of selecting a large number of regions.  R-CNN uses selective search to extract region proposal from the image.  Consequently, it only classifies just 2000 regions.  
+
 
 
 
