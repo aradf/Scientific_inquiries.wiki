@@ -24,9 +24,10 @@ The SSD stands for Single Shot Multi-Box.  It is another real time object detect
 VGG16 has a very high accuracy in image classification which makes it a great starting point.  The fully connected layer is replaced with a set of auxiliary convolutional layers.  This allows multiple scales for the extract features and increasingly decrease the size of the input to every single subsequent layer.
 
 # 4. Basics of ACF.
-ACF stands for Aggregated Channel Features.  [Aggregated Channel Features](https://arxiv.org/abs/1407.4023)
+ACF stands for Aggregated Channel Features.  The paper regarding can be found at [Aggregated Channel Features](https://arxiv.org/abs/1407.4023).  This algorithm is It is a variation of channel features, which calculates features as pixel values without computing rectangular sums.  Gray-scale and RBG are examples of common color channels.  Accelerated speed detection and accurate localization of objects in the image are two of the advantages when used in conjunction with boosting methods.
 
-
+# 5. Basics of R-CNN.
+R-CNN stands for Regional Convolutional Neural Network.  
 
 
 
