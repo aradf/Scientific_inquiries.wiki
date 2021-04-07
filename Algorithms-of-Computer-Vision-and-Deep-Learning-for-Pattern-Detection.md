@@ -31,3 +31,8 @@ R-CNN stands for Regional Convolutional Neural Network.  The paper regarding R-C
 
 # 6.  Basics of Viola-Jones.
 Cascade object detectors are a variation of Viola-Jones method proposed by Paul Viola an Michael Jones in their paper, ["Rapid Object Detection using a Boosted Cascade of Simple Features"](https://www.cs.cmu.edu/~efros/courses/LBMV07/Papers/viola-cvpr-01.pdf).  This technique is based on Machine Learning were the layers are trained utilizing both positive and negative samples.  Initially, the algorithm uses positive and negative images to train the classifier.  Second, it extract features from all possible sizes and location of the each pixel.  The computation is huge.  Even for a 24X24 windows of an image results in over 160000 features.  They introduced the integral image to make things faster.
+
+# 7. Performance evaluation.
+
+# 8. Conclusion.
+
