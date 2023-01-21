@@ -1,0 +1,289 @@
+***
+---
+                           EP 759 Final Project Report
+                         University of Wisconsin-Madison
+                            Technical Report Fall 2017
+                    Implementation of Krylov Subspace (GMRES)
+                    Algorithm in NVIDIA/Cuda C and MATLAB and
+                Comparison of the Results of the Two Platforms When
+                       Applied to a System of Linear Equations
+                                       By
+                                  Faramarz Arad
+                            December 21, 2017Abstract
+
+# Abstract
+
+This effort implements a parallelized architecture for the Krylov Subspace Method (GMRES) [Ref 1] in
+Cuda C language on the Euler Cluster platform [Ref 5, 7, 8] and compares it against another
+implementation of the Krylov Subspace Method (GMRES) in MATLAB script [Ref 10] on an 8th Gen
+Intel® Core™ i7 Quad Processors platform as these implementations apply to solving a system of
+linear equations. In this work, matrices of sizes twenty by twenty to a thousand by a thousand are
+constructed in an ASCII flat file format. These matrices, consisting of float numbers, are parsed through
+the two applications, are solved using the Krylov Subspace (GMRES) algorithm implemented in two
+platforms, and their corresponding computational expenses are then plotted as a function of matrix size.
+The resulting graphs, indicated that the parallelized version of the algorithm is faster by a factor of twenty
+percent for the 1000 by 1000 matrix. This numerical experimentation further indicates that the
+Generalized Minimal Residual Method (GMRES) could be readily applied to a linear system such as Ax
+= b [Ref 1] when the matrix is large and sparse. This observation is most useful, since it is very common
+that these systems involve several million of pieces of data and thousands of unknowns. Consequently,
+the scientific computing application as it applies to solving a linear system of equations, can be
+accelerated substantially utilizing the NVIDIA/Cuda technology; however, cost versus reward must be
+accounted for. This effort ultimately demonstrates that the boundaries of computational speed can be
+increased beyond the existing limits, typically used in current scientific applications, utilizing Cuda
+C/NVIDIA technology.Contents
+
+1. Introduction………………………………………………………………….. 1
+
+2. Mathematical Description of the Krylov Subspace Method……….….... 1
+
+2.1 Generalized Minimal Residual Method (GMRES)……………………. 2
+
+2.1.1 Arnoldi’s Reduction Algorithm…………………………………… 3
+
+2.1.2 Given’s Plane Rotation Algorithm ….…………………………... 3
+
+2.1.3 Convergence……...…………………………………………….… 4
+
+3. Performance Evaluation…………………………………………………... 4
+
+4. Parallelization Reduction Complexity………………………………….… 6
+
+5. Conclusion………………………………………………………………..... 7
+
+6. References……………………………………………………………….... 8
+
+7. Appendices………………………………………………………………… 9
+
+7.1 Appendix A: MATLAB Script Implementation………………….…. 10
+
+7.2 Appendix B: Cuda C Language Implementation…………………. 121
+
+# 1. Introduction
+
+Iterative methods to solve general, sparse, and large linear systems have become very
+popular in recent years in the domain of scientific computing. This is mostly because the
+new generation of linear and nonlinear systems have systematically become more
+complex and increased in size. In addition, parallel computing solutions, as well as
+inexpensive computer hardware, have been slowly introduced to the applications in the
+same scientific computing arena [Ref 12].
+This combination of incentives and demand has paved the way for the utilization of the
+iterative methods rather than direct solvers. For instance, the classical methodology of
+Gaussian Elimination is problematic in solving scenarios from three or more
+dimensional models. In this example, the large size of the resulting linear systems
+renders the direct solver ineffective [Ref 4].
+In addition, the iterative methods are much easier to implement on parallel computers.
+The Krylov Subspace Method (GMRES) is implemented in the parallelized language of
+“Cuda C” and executed on the Euler Cluster at UW Madison. The algorithm is then
+implemented in MATLAB and executed on an 8th Gen Intel® Core™ i7 Quad
+Processors platform. In this effort, we will compare the performance of these two
+applications through a numerical experiment.
+
+# 2. Mathematical Description of the Krylov Subspace Method
+
+In this section we will describe, for the purpose of understanding, the Krylov Subspace
+Method. This method was studied in-depth by Y. Saad and M.H. Schultz back in 1986.
+The idea behind the Krylov Subspace Method was based upon, at any given iteration
+step k, this method searching for an acceptable approximated solution to the linear
+system equations from the following subspace [Ref 1], [Ref 2]:
+K r (A, b) = Span {b, Ab, A 2 b ….. A r-1 b}
+In this description, the symbol r is the order of the subspace which is generated by n-by-
+n matrix A and a vector b of dimension n. Symbol K is the linear subspace spanned by
+the images of vector b under the first r power of matrix A [Ref 1], [Ref 2].
+As mentioned in the abstract, the main purpose of the Krylov Subspace Method is to
+solve the linear system below [Ref 1], [Ref 2],
+A x = b
+where the x r is the approximated solution from the x 0 + K r space and x 0 represents an
+arbitrary best initial guess to the solution [Ref 1], [Ref 2].2
+It is apparent that the solution approximation x r can be evaluated by the equation below,
+1
+1
+where the polynomial approximation is q r = A K r [Ref 1], [Ref 2].
+
+## 2.1 Generalized Minimal Residual Method (GMRES)
+
+The Generalized Minimum Residual Method (GMRES) is a projection based on taking
+the m th Krylov Subspace Method where the first vector is v1 = r 0 / |r 0 |2. The Arnoldi
+Iteration is used to find this vector. This method was developed by Yousef Saad and
+Martin H. Schultz in 1986 [Ref 2]. It applies to a very general class of parse matrices
+representing a non-symmetric system of linear equations. This algorithm is represented
+below [Ref 1, 2]:
+for i = 1….
+%%%run arnoldi
+[H(i+1) Q(i+1)] = arnoldi(A, Q, i);
+%%% eliminate the last element in H ith
+%%% row and update the rotation matrix
+[H(i+1) cs(i) sn(i)] = givens_rotation(H(i+1), cs, sn, i);
+%%%update the residual vector
+beta(i+1) = -sn(i)*beta(i);
+beta(i) = cs(i)*beta(i);
+error = abs(beta(i+1)) / b_norm;
+%%%save the error
+e=[e; error];
+if ( error <= threshold)
+break;
+End
+Algorithm 1: Represents the GMRES Iterative Method
+The GMRES Iterative Method applies to any large size, dense, and non-symmetric matrix. The
+elements of the matrix do not need to be pre-conditioned. Arnoldi’s Reduction Algorithm and
+Given’s Plane Rotation Algorithm are components of the GMRES Method and are described
+below in more detail.3
+
+## 2.1.1 Arnoldi’s Reduction Algorithm
+
+Arnoldi’s Reduction Algorithm is a projection method onto K r subspace as it applies to
+general matrices. This algorithm was introduced in 1950 to reduce a dense matrix
+utilizing a unitary transformation [Ref 9]. In this effort, the algorithm below was used
+was used in the implementation of the GMRES method:
+[h q] = arnoldi(A,Q, i)
+q = A*Q(:,i);
+for j = 1:i,
+h(j)= q'*Q(j);
+q = q - h(j)*Q(j);
+End
+h(i+1) = norm(q);
+q = q / h(i+1);
+End
+Algorithm 2: Represents Arnoldi’s Algorithm of Reduction [Ref 9]
+The GMRES implementation of the Krylov Subspace Method introduced by Saad and
+Schultz utilized Arnoldi’s Reduction Algorithm as a means of reducing the dense and
+large matrix and transforming it into the Hessenberg form. This is done by obtaining the
+eigenvalue of the Hessenberg matrix using a smaller number of steps than n (with n
+representing the size of the matrix). This reduction will provide accurate approximation
+to the eigenvalues of the original matrix [Ref 9].
+
+## 2.1.2 Given’s Plane Rotation Algorithm
+
+The Given’s Plane Rotation Algorithm is the method applied in order to transform the
+matrix into an upper triangular form. This algorithm is defined below [Ref 1]:
+[h, cs sn] = Givens_Plane_rotation(h, cs, sn, j)
+%apply for ith column
+for i = 1 ... j-1,
+temp = cs(i)*h(i) + sn(i)*h(i+1);
+h(i+1) = -sn(i)*h(i) + cs(i)*h(i+1);
+h(i) = temp;
+End
+Algorithm 3: Represents the Given’s Plane Rotation Algorithm
+This algorithm is used in the GMRES method to zero-out individual isolated elements in
+the Hessenberg Matrix without changing any of the norms of the vectors. This is true
+due to the fact that the algorithm is an orthogonal transformation [Ref 1].4
+
+## 2.1.3 Convergence
+
+The full topic of convergence of the GMRES method is beyond the scope of this effort.
+Convergence must occur though, since the n th iteration minimized the residual Krylov’s
+subspace K r . This is true because every subspace is included in the next subspace;
+consequently, the residual Krylov’s subspace K r does not increase. Assuming n is the size of
+matrix A, the GMRES method arrives at the exact solution to the linear system equations after
+the n th iteration. However, a large value for n is not practical for a large matrix, so the
+assumption is that after a fraction of n th iterations the vector solution has become a good
+approximation to the exact solution of the system of linear equations [Ref 2].
+
+# 3. Performance Evaluation
+
+The Krylov Subspace (GMRES) Method was analyzed and compared through
+numerical experimentation for the purpose of this effort. The numerical experiments
+were carried out based on flat ASCII files downloaded from a government website [Ref
+11] where many industrial companies often post their test data. None of the matrices
+were preconditioned in this effort. Downloaded matrices from twenty by twenty to a
+thousand by a thousand were used. The computational expense was plotted as a
+function of matrix size when the algorithm was parallelized in NVIDIA/Cuda C (see
+Figure 1) and when the application was implemented in MATLAB (See Figure 2) (See
+Appendices A and B for the full codes).
+Performance of Parrallelized GMRES Algorithm
+4.5
+4
+3.5
+3
+2.5
+2
+1.5
+1
+0.5
+0
+20
+50
+100
+200
+500
+1000
+Size of Matrix
+Matrix Size
+Figure 1: Computational Expense as a Function of Matrix Size (Cuda C)5
+A comparison of the two figures leads to the conclusion that the Cuda C based
+implementation is faster than the MATLAB based version. For instance, the matrix of
+one thousand by one thousand has a computational expense of just under four seconds
+(Cuda C implementation ran on the Euler Cluster). Meanwhile, the same algorithm
+implemented in MATLAB (executed on 8th Gen Intel® Core™ i7 Quad Processors)
+causes a computational expense of slightly higher than five seconds for the same size
+matrix (See Appendices A and B).
+Figure 2: Computational Expense as a Function of Matrix Size (MATLAB)
+The comparison of the data from the two figures supports two different findings. The
+first finding is that the GMRES algorithm can be utilized to solve Ax = b matrix equations
+of large sizes [Ref 1]. The second finding is that the parallelized implementation in
+Cuda C is faster than the implementation on MATLAB.6
+
+# 4. Parallel Reduction Complexity
+
+A reduction is an algorithm that transforms one problem into another problem. This is
+important since the second problem is less difficult than the first one. This reduction
+concept was applied in the calculations of the dot product, in the matrix vector
+multiplication, and in the reduction for the algorithm. Brent’s Theorem suggests that the
+time complexity is O (n/P + log n) when P threads are launched physically in parallel.
+The step complexity can be reduced to O (log n), [Ref 3, 6, 7, 8, 9].
+Assuming n is the size of the matrix, the flowchart in Figure 3 is produced, which
+delineates the steps in the calculation in the dot products of the vectors, in the matrix
+vector multiplication, and in the reduction complexity of the algorithm.
+Figure 3: Reduction of Complexity (The number of threads is based on matrix size)7
+
+# 5. Conclusion
+
+In conclusion, linear systems can be solved using iterative methods. The
+implementation of the Krylov Subspace Method (GMRES), in particular, produces
+results. The computational cost is lower with the implementation in Cuda C which ran
+on the Euler Cluster platform, in comparison to the MATLAB script which ran on the 8th
+Gen Intel® Core™ i7 Quad Processors platform. This computational cost will expand
+and become more significant as the size of the matrix increases. For very large size
+matrices, Cuda C’s implementation is more efficient and the efficiency becomes linearly
+more significant as the size of the matrix increases. However, the efficiency is not
+significant for smaller size matrices. Figure 1 and Figure 2 above indicate that only one
+second was saved for a matrix size of 1000; consequently, the efficiency in terms of
+time saved is not significant enough to justify the computational and financial costs of
+Cuda C implementation nor having access to the Euler Cluster.8
+
+# 6. References
+
+[1] Y. Saad, Iterative Methods for Sparse Linear Systems, 2nd edition, Society for
+Industrial and Applied Mathematics, Philadelphia, PA, 2003.
+
+[2] Y. Saad and M. H. Schultz, GMRES: A Generalized Minimal Residual Algorithm
+For Solving Non-Symmetric Linear Systems, SIAM Journal on Scientific and Statistical
+Computing, Vol 7, 1986, pp. 856–869.
+
+[3] Reduction Complexity, https://en.wikipedia.org/wiki/Reduction_(complexity).
+
+[4] GMRES, http://en.wikipedia.org/wiki/Generalized_minimal_residual_method.
+
+[5] NVIDIA, http://cuda.csdn.net/Contest/pro/nvidia_showme.aspx?pointid=52.
+
+[6] N. Bell and M. Garland, Efficient Sparse Matrix-Vector Multiplication on CUDA,
+NVIDIA Technical Report, NVR-2008-004, NVIDIA Corporation, December 11, 2008.
+
+[7] NVIDIA Cuda C Programming Guide, NVIDIA Corporation, Online Version 4.2, April
+16, 2012.
+
+[8] NVIDIA Cuda C Best Practices Guide, NVIDIA Corporation, DG-05603-001, Online
+Version 4.1, Design Guide, January, 2012.
+
+[9] W. E. Arnoldi, The principle of Minimized Iteration in the Solution of the Matrix
+Eigen-Value Problem, Quarterly Applied Mathematics, Vol 9, 1951, pp. 17–29.
+
+[10] MATLAB 2015 Script, Student Version License, https://www.mathworks.com/.
+
+[11] http://math.nist.gov/MatrixMarket/data.
+
+[12] Weston M. Stacey, Nuclear Reactor Physics, Ed. 2, Wiley-VCH Verlag GmbH &
+Co.KGaA, Weinheim, 2007, pp. 354-359.
+
+# 7 Formatted copy in pdf
+
+[EP759_Faramarz_Arad_Report_Submitted.pdf](https://github.com/aradf/DeepLearning/files/10471444/EP759_Faramarz_Arad_Report_Submitted.pdf)
