@@ -1,6 +1,5 @@
 ***
 '''
-
                      A Numerical Solution of
              Point Reactor Neutron Kinetics Equations
                  of Multi-Group Delayed Neutrons
@@ -11,7 +10,6 @@
               Department of Nuclear Engineering
                University of Wisconsin-Madison
                   December 12th, 2016Abstract
-
 '''
 ***
 
