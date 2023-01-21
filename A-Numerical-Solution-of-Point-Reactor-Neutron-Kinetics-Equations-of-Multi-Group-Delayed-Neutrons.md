@@ -1,5 +1,5 @@
 ***
-'''
+---
 
                      A Numerical Solution of
              Point Reactor Neutron Kinetics Equations
@@ -12,7 +12,7 @@
                University of Wisconsin-Madison
                   December 12th, 2016Abstract
 
-'''
+---
 ***
 
 # Abstract
