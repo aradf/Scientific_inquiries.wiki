@@ -181,6 +181,6 @@ https://www.freertos.org/>.
 [3] SEGGER (2023), Software development tools supporting programming and debugging embedded
 applications, 1 January 2023, <https://www.segger.com/>.
 
-# 6. file in pdf format:
+# 6. File in pdf format:
 
 [superloop_rtos_report.pdf](https://github.com/aradf/DeepLearning/files/10471392/superloop_rtos_report.pdf)
