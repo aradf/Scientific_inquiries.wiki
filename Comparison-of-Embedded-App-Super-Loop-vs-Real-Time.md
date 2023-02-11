@@ -43,6 +43,6 @@ experimentation with the Cortex-M, freeRTOS, SEGGER and Hardware Abstraction Lay
 provided an increased understanding of the embedded tools necessary for implementation of scheduler
 algorithms.
 
-# The PDF format of the scientific report:
+PDF Format of the report.
 
 [superloop_rtos_report.pdf](https://github.com/aradf/DeepLearning/files/10471392/superloop_rtos_report.pdf)
