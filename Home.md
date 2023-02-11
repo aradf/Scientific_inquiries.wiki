@@ -1,1 +1,1 @@
-This section has links for multiple scientific reports.
+This section has links for multiple scientific reports.  Please click on the report on the right.
