@@ -1,29 +1,14 @@
 ***
 ---
                                Implementation and Comparison of
-
                                 Embedded Applications Utilizing
-
                            Super Loop and Real Time Operating System
-
-                                         Submitted to
-
-                                        NEEP TBD, TBD
-
-                                              By
-
-                                        Faramarz Arad
-
-                                Department of Nuclear Engineering
-
-                                University of Wisconsin, Madison
-
-                                  December 11th, 2022Abstract
 
 ---
 ***
 
-# Abstract
+# Summary
+
 Schedulers are realized in embedded devices, and they are utilized across everyday life from Microwave
 ovens to Airplanes. This effort is intended to compare the Real Time Operating System (RTOS) vs Super
 Loop algorithm utilized to implement a pre-empted fixed priority scheduler as they apply to
