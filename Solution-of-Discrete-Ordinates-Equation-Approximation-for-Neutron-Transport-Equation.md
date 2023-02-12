@@ -5,15 +5,8 @@
            Solution of Discrete Ordinates Equation Approximation and
              Parallelization of Gaussian Elimination Acceleration
                      For the Neutron Transport Equation
-                              Submitted to
-                       NEEP 705, Advance Reactor Theory
-                                 By
-                             Faramarz Arad
-                     Department of Nuclear Engineering,
-                      University of Wisconsin, Madison
-                        December 11th, 2017Abstract
 
-# Abstract
+# Summary
 
 This effort is intended to implement the discrete ordinates method for one-dimensional
 neutron transport and compare several solutions of the resulting algorithms.
