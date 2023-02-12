@@ -1,17 +1,11 @@
 ***
 ---
-                           EP 759 Final Project Report
-                         University of Wisconsin-Madison
-                            Technical Report Fall 2017
                     Implementation of Krylov Subspace (GMRES)
                     Algorithm in NVIDIA/Cuda C and MATLAB and
                 Comparison of the Results of the Two Platforms When
                        Applied to a System of Linear Equations
-                                       By
-                                  Faramarz Arad
-                            December 21, 2017Abstract
 
-# Abstract
+# Summary
 
 This effort implements a parallelized architecture for the Krylov Subspace Method (GMRES) [Ref 1] in
 Cuda C language on the Euler Cluster platform [Ref 5, 7, 8] and compares it against another
