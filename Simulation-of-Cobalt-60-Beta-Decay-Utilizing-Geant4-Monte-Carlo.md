@@ -1,6 +1,8 @@
 ***
 ---
-Simulation of Cobalt 60 Beta Decay Utilizing Geant4 Monte Carlo
+
+                             Simulation of Cobalt 60 Beta Decay 
+                               Utilizing Geant4 Monte Carlo
 
 ---
 ***
