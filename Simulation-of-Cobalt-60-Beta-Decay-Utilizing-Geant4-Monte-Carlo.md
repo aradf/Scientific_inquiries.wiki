@@ -1,4 +1,11 @@
-Summary
+***
+---
+Editing Simulation of Cobalt 60 Beta Decay Utilizing Geant4 Monte Carlo
+
+---
+***
+# Summary
+
 Cobalt-60 ( 60 Co) is radioactive isotope of Cobalt with a half time of 5.2713 years. It is artificially
 produced in fission reactor. The main advantage of this isotope is that it has low energy β-
 decay which is easily shielded; however, the gamma-ray emission lines have energies around
