@@ -1,9 +1,10 @@
 ***
 ---
-Editing Simulation of Cobalt 60 Beta Decay Utilizing Geant4 Monte Carlo
+Simulation of Cobalt 60 Beta Decay Utilizing Geant4 Monte Carlo
 
 ---
 ***
+
 # Summary
 
 Cobalt-60 ( 60 Co) is radioactive isotope of Cobalt with a half time of 5.2713 years. It is artificially
