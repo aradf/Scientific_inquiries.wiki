@@ -28,3 +28,4 @@ Montecarlo simulation application.
 
 PDF Format of the report.
 
+[SimulationRadioactiveDecay.pdf](https://github.com/aradf/Scientific_inquiries/blob/master/radioactive_decay_Co_60/radioactive_decay_Co_60_beta_energy_spectrum/data/SimulationRadioactiveDecay.pdf)
