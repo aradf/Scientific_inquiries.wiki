@@ -25,3 +25,6 @@ energy spectrum (curvature) of Beta resembles the impact of the Coulomb law of a
 conclusion, this effort to simulate the beta decay phenomena with Geant4 Monte Carlo tool
 provided a deep understanding on the topic of decays along with understanding of Geant4
 Montecarlo simulation application.
+
+PDF Format of the report.
+
