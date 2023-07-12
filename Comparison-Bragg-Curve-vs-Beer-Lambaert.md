@@ -8,7 +8,7 @@
 
 ***
 			
-# Abstract:
+# Summary:
 This effort is intended to understand the Bragg Curve as an avenue to implement Proton Beam
 Therapy (PBT) to deliver a high dose of radiation to a much-localized cancer tissue after penetrating
 through the normal tissues in a human body. An alternative approach has been to use photon (X-ray)
@@ -24,3 +24,5 @@ critical areas such as the brain, heart, and lungs. In conclusion protons, unlik
 faster than photons and deposit more energy right before they slowdown in figure (3). These
 phenomena, characterized in the interaction heavy charged particles with matter, makes PBT a great
 candidate for radiation cancer treatment.
+
+PDF Format of the form:
