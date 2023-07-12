@@ -26,3 +26,5 @@ phenomena, characterized in the interaction heavy charged particles with matter,
 candidate for radiation cancer treatment.
 
 PDF Format of the form:
+
+[bragg_peak_beer_lambert_report.pdf](https://github.com/aradf/Scientific_inquiries/blob/master/bragg_curve/data/bragg_peak_beer_lambert_report.pdf)
