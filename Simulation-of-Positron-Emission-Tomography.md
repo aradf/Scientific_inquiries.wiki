@@ -19,3 +19,5 @@ location and energy of the gammas can be used to reveres engineer the position o
 tracer. In conclusion, this study increases the understanding of the nuclear physics behind the PET
 scans, deepens the understanding of the Geant4 Monte Carlo application and characterizes the impact
 of ionic radiations as it applies to the medical field of cancer diagnosis.
+
+[Simulation of PET pdf file.](https://github.com/aradf/Scientific_inquiries/blob/master/exampleB1/data/collimated%20Proton%20beam.pdf)
