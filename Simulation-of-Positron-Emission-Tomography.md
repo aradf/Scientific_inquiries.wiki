@@ -20,4 +20,4 @@ tracer. In conclusion, this study increases the understanding of the nuclear phy
 scans, deepens the understanding of the Geant4 Monte Carlo application and characterizes the impact
 of ionic radiations as it applies to the medical field of cancer diagnosis.
 
-[Simulation of PET pdf file.](https://github.com/aradf/Scientific_inquiries/blob/master/exampleB1/data/collimated%20Proton%20beam.pdf)
+[Simulation of PET pdf file.](https://github.com/aradf/Scientific_inquiries/blob/master/exampleB3/data/geant4_simulate_PET_scan.pdf)
