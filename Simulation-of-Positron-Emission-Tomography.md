@@ -1,6 +1,13 @@
-Simulation of Positron Emission Tomography system utilizing Geant4 toolkit.
+***
+---
 
-Abstract
+                    Simulation of Positron Emission Tomography system utilizing 
+                              utilizing Monte-Carlo simulation (Geant4)
+
+---
+***
+
+# Summary
 This effort is intended to simulate the decay of Fluorine 18 isotope as an avenue to understand Positron
 Emission Tomography (PET) and become acquainted with Geant4 Monte Carlo Libraries [3]. Firstly, a
 Monte Carlo experiment is constructed using Geant4 tool kit (exampleB3) [1]. The radioactive trace is
