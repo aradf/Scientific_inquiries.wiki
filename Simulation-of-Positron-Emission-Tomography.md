@@ -1,7 +1,7 @@
 ***
 ---
 
-                    Simulation of Positron Emission Tomography system utilizing 
+                          Simulation of Positron Emission Tomography system 
                               utilizing Monte-Carlo simulation (Geant4)
 
 ---
